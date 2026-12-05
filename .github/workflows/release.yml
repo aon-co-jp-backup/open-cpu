@@ -73,6 +73,17 @@ jobs:
         with:
           name: open-cpu-diag-windows-x86_64
           path: open-cpu-diag-windows-x86_64.zip
+      - name: Build Windows installer (.exe, Inno Setup)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $v = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "0.0.0" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$v" "/DSrcDir=$PWD\dist-zip" "/O$PWD\installer-out" "/Fopen-cpu-diag-windows-x86_64-setup" "installer\windows\open-cpu-diag.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-cpu-diag-windows-x86_64-setup
+          path: installer-out/open-cpu-diag-windows-x86_64-setup.exe
 
 
   build-windows-arm64:
@@ -94,6 +105,17 @@ jobs:
         with:
           name: open-cpu-diag-windows-aarch64
           path: open-cpu-diag-windows-aarch64.zip
+      - name: Build Windows installer (.exe, Inno Setup)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $v = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "0.0.0" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$v" "/DSrcDir=$PWD\dist-zip" /DIsArm64 "/O$PWD\installer-out" "/Fopen-cpu-diag-windows-aarch64-setup" "installer\windows\open-cpu-diag.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: open-cpu-diag-windows-aarch64-setup
+          path: installer-out/open-cpu-diag-windows-aarch64-setup.exe
 
   build-android:
     name: Android (aarch64, arm64-v8a)
@@ -146,4 +168,6 @@ jobs:
           files: |
             open-cpu-diag-linux-x86_64/open-cpu-diag-linux-x86_64.tar.gz
             open-cpu-diag-windows-x86_64/open-cpu-diag-windows-x86_64.zip
+            open-cpu-diag-windows-x86_64-setup/open-cpu-diag-windows-x86_64-setup.exe
+            open-cpu-diag-windows-aarch64-setup/open-cpu-diag-windows-aarch64-setup.exe
             open-cpu-diag-android-arm64/open-cpu-diag-android-arm64.tar.gz
