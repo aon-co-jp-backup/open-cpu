@@ -2,6 +2,12 @@
 
 Version / 版: `v0.1.0` (2026-09-23) - https://github.com/aon-co-jp/open-cpu/releases/tag/v0.1.0
 
+## Windows
+
+| File | Size | SHA-256 |
+|---|---|---|
+| [open-cpu-diag-windows-x86_64-setup.exe](https://github.com/aon-co-jp/open-cpu/releases/download/v0.1.0/open-cpu-diag-windows-x86_64-setup.exe) | 2.1 MB | b6825a2a83b3f04799c569a24f897145d0b799cccfa7b7b8646f814fbf7c5397 |
+
 ## Linux
 
 | File | Size | SHA-256 |
