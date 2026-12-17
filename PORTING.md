@@ -351,3 +351,17 @@ Check CPU features before dispatch. Tail reads must stay inside the allocation e
 呼び出し前に CPU 機能を確認します。結果をマスクする場合も末尾の読み取りは確保領域内に収めます。
 
 [RStd](https://github.com/aon-co-jp/RStd/blob/main/MEMORY.md)
+
+## Open choice / 未決の選択肢
+
+Scalar code is portable. SIMD can improve bulk throughput but dispatch overhead can dominate small inputs.
+
+スカラー処理は移植性が高く、SIMD は一括処理を高速化できる一方、小さい入力では切替コストが支配的になり得ます。
+
+**Trial proposal / 試行案**
+
+Measure the crossover by CPU and input size. Keep scalar fallback and require matching results on boundary lengths.
+
+CPU と入力長ごとに逆転点を測り、スカラー経路を残して境界長での結果一致を必須とします。
+
+Record the baseline, identical input, observed difference and reversal condition. / 基準構成、共通入力、実測差、元に戻す条件を記録します。
