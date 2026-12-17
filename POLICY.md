@@ -20,3 +20,11 @@ Check CPU features before dispatch. Tail reads must stay inside the allocation e
 Prefer safe slices. Document allocation bounds, alignment, initialized length, overlap and ownership before any unsafe access.
 
 安全なスライスを優先し、unsafe 操作の前に確保範囲、整列、初期化済みの長さ、領域の重複、所有権を明記します。
+
+## Open choice / 未決の選択肢
+
+Scalar code is portable. SIMD can improve bulk throughput but dispatch overhead can dominate small inputs.
+
+スカラー処理は移植性が高く、SIMD は一括処理を高速化できる一方、小さい入力では切替コストが支配的になり得ます。
+
+Keep the current default until the trial in PORTING.md records benefits, costs and a rollback path. / PORTING.md の試行で利点、費用、戻し方を記録するまでは現行の既定値を維持します。

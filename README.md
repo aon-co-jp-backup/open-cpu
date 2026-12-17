@@ -533,3 +533,15 @@ Compare the scalar reference and supported SIMD paths on empty input, unaligned 
 空入力、アラインメントがずれた部分スライス、ベクトル幅の前後の長さでスカラー基準と対応する SIMD 経路を比較します。
 
 [RStd](https://github.com/aon-co-jp/RStd/blob/main/MEMORY.md)
+
+## Open choice / 未決の選択肢
+
+Scalar code is portable. SIMD can improve bulk throughput but dispatch overhead can dominate small inputs.
+
+スカラー処理は移植性が高く、SIMD は一括処理を高速化できる一方、小さい入力では切替コストが支配的になり得ます。
+
+**Trial proposal / 試行案**
+
+Measure the crossover by CPU and input size. Keep scalar fallback and require matching results on boundary lengths.
+
+CPU と入力長ごとに逆転点を測り、スカラー経路を残して境界長での結果一致を必須とします。
