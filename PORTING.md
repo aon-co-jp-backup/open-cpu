@@ -339,3 +339,15 @@ Reading into `serde_json::Value` gives almost no speed-up even with SIMD (188 ms
 **日本語**: 最新リリースに Windows 用 `.exe` インストーラー(x64、未署名)と SHA-256 を添付し、一時フォルダーへのインストールとアンインストールを確認しました。今後のタグはリリースの CI が作ります(ARM64 版は CI のビルドのみ確認)。同じ AppId(製品識別子)を保つので、新しい版を入れると旧版はその場で置き換わります。
 
 **English**: A Windows `.exe` installer (x64, unsigned) with SHA-256 is attached to the latest release; install and uninstall into a temporary folder were verified. Future tags build it in the release CI (ARM64 was only build-checked). The AppId (product id) is stable, so installing a newer version replaces the old one in place.
+
+## open-cpu — proposed migration trial / 移行試験案
+
+Compare the scalar reference and supported SIMD paths on empty input, unaligned subslices and lengths just below and above a vector width.
+
+Check CPU features before dispatch. Tail reads must stay inside the allocation even when the result is masked.
+
+空入力、アラインメントがずれた部分スライス、ベクトル幅の前後の長さでスカラー基準と対応する SIMD 経路を比較します。
+
+呼び出し前に CPU 機能を確認します。結果をマスクする場合も末尾の読み取りは確保領域内に収めます。
+
+[RStd](https://github.com/aon-co-jp/RStd/blob/main/MEMORY.md)
