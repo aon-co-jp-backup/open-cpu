@@ -543,3 +543,7 @@ Scalar code is portable. SIMD can improve bulk throughput but dispatch overhead 
 Measure the crossover by CPU and input size. Keep scalar fallback and require matching results on boundary lengths.
 
 CPU と入力長ごとに逆転点を測り、スカラー経路を残して境界長での結果一致を必須とします。
+
+## Versionless API policy
+
+Evolve each public API surface compatibly without adding versioned routes such as /v1. Add optional fields and operations, keep existing fields and behavior, and deprecate before removal. Remove a deprecated contract only after usage data confirms it is unused and a migration path is documented. Keep package release versions separate from wire-contract versions. Preserve existing versioned identifiers as compatibility aliases during staged migrations. Use trusted GraphQL operations through open-cosmo or generated ConnectRPC/gRPC where this repository participates in service communication. Do not introduce REST handlers or clients. See POLICY.md and PORTING.md.
